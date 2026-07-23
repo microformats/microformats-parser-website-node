@@ -46,7 +46,8 @@ app.get("/", async (req, res) => {
     });
   } else {
     res.render("index.html.ejs", {
-      version: `${pkg.version} (lib: ${mf2version})`,
+      site_version: pkg.version,
+      mf2_version: mf2version,
     });
   }
 });
