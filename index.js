@@ -16,9 +16,17 @@ function getDependencyVersion(dependencyName) {
 }
 const mf2version = getDependencyVersion("microformats-parser");
 
-function htmlToMf2(url, html, res) {
+function readExperimental(params) {
+  const experimental = {};
+  for (const flag of ["lang", "textContent", "metaformats"]) {
+    if (params[flag] === "true") experimental[flag] = true;
+  }
+  return Object.keys(experimental).length > 0 ? { experimental } : {};
+}
+
+function htmlToMf2(url, html, experimental, res) {
   try {
-    const body = mf2(html, { baseUrl: url });
+    const body = mf2(html, { baseUrl: url, ...experimental });
     res
       .header("content-type", "application/json; charset=UTF-8")
       .send(JSON.stringify(body, null, 2));
@@ -35,6 +43,7 @@ app.use(express.static("public"));
 app.get("/", async (req, res) => {
   if (req.query.url) {
     const url = req.query.url;
+    const experimental = readExperimental(req.query);
     await fetch(url, {
       headers: {
         accept: "text/html, text/mf2+html",
@@ -42,7 +51,7 @@ app.get("/", async (req, res) => {
       method: "GET",
     }).then(async (response) => {
       const html = await response.text();
-      htmlToMf2(url, html, res);
+      htmlToMf2(url, html, experimental, res);
     });
   } else {
     res.render("index.html.ejs", {
@@ -52,7 +61,7 @@ app.get("/", async (req, res) => {
   }
 });
 app.post("/", express.urlencoded({ extended: false }), (req, res) => {
-  htmlToMf2(req.body.url, req.body.html, res);
+  htmlToMf2(req.body.url, req.body.html, {}, res);
 });
 
 app.listen(port, () => {

@@ -43,6 +43,69 @@
               />
             </div>
 
+            <fieldset class="mb-3">
+              <legend
+                class="text-body-secondary text-uppercase small fw-semibold mb-2"
+              >
+                Experimental options
+              </legend>
+              <div class="form-check mb-1">
+                <input
+                  id="url-lang"
+                  name="lang"
+                  class="form-check-input"
+                  type="checkbox"
+                  value="true"
+                  aria-describedby="url-lang-help"
+                />
+                <label class="form-check-label fw-bold" for="url-lang"
+                  >Language parsing</label
+                >
+                <div id="url-lang-help" class="form-text">
+                  Include the <code>lang</code> attribute on microformats and
+                  <code>e-*</code> properties.
+                </div>
+              </div>
+              <div class="form-check mb-1">
+                <input
+                  id="url-textContent"
+                  name="textContent"
+                  class="form-check-input"
+                  type="checkbox"
+                  value="true"
+                  aria-describedby="url-textContent-help"
+                />
+                <label class="form-check-label fw-bold" for="url-textContent"
+                  >Better text content</label
+                >
+                <div id="url-textContent-help" class="form-text">
+                  Collapse consecutive whitespace and treat
+                  <code>&lt;br&gt;</code>/<code>&lt;p&gt;</code> as line breaks.
+                </div>
+              </div>
+              <div class="form-check">
+                <input
+                  id="url-metaformats"
+                  name="metaformats"
+                  class="form-check-input"
+                  type="checkbox"
+                  value="true"
+                  aria-describedby="url-metaformats-help"
+                />
+                <label class="form-check-label fw-bold" for="url-metaformats"
+                  >Metaformats parsing</label
+                >
+                <div id="url-metaformats-help" class="form-text">
+                  Fall back to <code>&lt;meta&gt;</code> tags to infer content,
+                  following the separate
+                  <a href="https://microformats.org/wiki/metaformats"
+                    >metaformats</a
+                  >
+                  spec.
+                </div>
+              </div>
+            </fieldset>
+
             <button type="submit" class="btn btn-lg btn-success">Parse</button>
           </form>
         </section>
